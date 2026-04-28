@@ -1,0 +1,41 @@
+from flask import Flask, render_template, request
+
+app = Flask(_name_)
+
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+@app.route('/submit', methods=['POST'])
+def submit():
+
+    study = int(request.form['study'])
+    phone = int(request.form['phone'])
+    social = int(request.form['social'])
+    sleep = int(request.form['sleep'])
+    grade = int(request.form['grade'])
+
+    predicted = 5 + 2 * study
+
+    if study < 1 and social > 3:
+        profile = "Procrastinateur"
+    elif study >= 2:
+        profile = "Sérieux"
+    else:
+        profile = "Équilibré"
+
+    if study < 2:
+        plan = "Réduis réseaux sociaux et ajoute 2h d'étude"
+    else:
+        plan = "Continue ainsi"
+
+    return f"""
+    <h2>Résultat</h2>
+    <p>Moyenne prédite : {predicted}</p>
+    <p>Profil : {profile}</p>
+    <p>Conseil : {plan}</p>
+    <a href="/">Retour</a>
+    """
+
+if _name_ == '_main_':
+    app.run(debug=True)
